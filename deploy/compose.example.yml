@@ -1,0 +1,15 @@
+# The support bridge, between a Ledger's support queue and an eAgent instance running the assistant.
+# The support key (avs_…) and the eAgent token are kept in 0600 files beside this one. Run setup.mjs once first.
+services:
+  support-bridge:
+    image: averato-support
+    environment:
+      LEDGER_URL: ${LEDGER_URL:?the Ledger, e.g. http://ledger:8783}
+      SUPPORT_KEY_FILE: /run/secrets/support-key
+      EAGENT_URL: ${EAGENT_URL:?the eAgent instance, e.g. http://eagent:18120}
+      EAGENT_TOKEN_FILE: /run/secrets/eagent-token
+      INSTANCE: ${INSTANCE:-averato-support}
+    volumes:
+      - ./support-key:/run/secrets/support-key:ro
+      - ./eagent-token:/run/secrets/eagent-token:ro
+    restart: unless-stopped
